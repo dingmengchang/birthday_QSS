@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gemini - 祝QSS生日快乐</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+</head>
+<body class="dark-theme">
+    <div class="app-container">
+        <!-- 侧边栏 -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-top">
+                <button class="menu-btn" id="menuBtn">
+                    <span class="material-symbols-rounded">menu</span>
+                </button>
+                <button class="new-chat-btn">
+                    <span class="material-symbols-rounded">add</span>
+                    <span class="text">新聊天</span>
+                </button>
+            </div>
+            
+            <div class="sidebar-middle">
+                <div class="recent-title">最近</div>
+                <div class="history-list">
+                    <div class="history-item active">
+                        <span class="material-symbols-rounded">chat_bubble</span>
+                        <span class="text">生日快乐，我的好朋友！</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-bottom">
+                <div class="nav-item">
+                    <span class="material-symbols-rounded">help</span>
+                    <span class="text">帮助</span>
+                </div>
+                <div class="nav-item">
+                    <span class="material-symbols-rounded">history</span>
+                    <span class="text">活动</span>
+                </div>
+                <div class="nav-item">
+                    <span class="material-symbols-rounded">settings</span>
+                    <span class="text">设置</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- 主聊天区域 -->
+        <main class="chat-container">
+            <header class="chat-header">
+                <div class="header-left">
+                    <span class="gemini-logo">Gemini</span>
+                    <span class="model-select">Advanced <span class="material-symbols-rounded">arrow_drop_down</span></span>
+                </div>
+                <div class="header-right">
+                    <button class="icon-btn music-toggle" id="musicToggle">
+                        <span class="material-symbols-rounded">music_note</span>
+                    </button>
+                    <button class="icon-btn"><span class="material-symbols-rounded">apps</span></button>
+                    <div class="user-avatar">
+                        <img src="profile_photo.jpg" alt="User">
+                    </div>
+                </div>
+            </header>
+
+            <div class="chat-content" id="chatContent">
+                <!-- 背景音乐 -->
+                <audio id="bgMusic" loop playsinline webkit-playsinline preload="auto">
+                    <source src="Liyue.mp3" type="audio/mpeg">
+                </audio>
+                <!-- 欢迎信息 -->
+                <div class="welcome-screen">
+                    <h1 class="welcome-text">你好，朋友</h1>
+                    <p class="sub-text">今天有什么我可以帮你的吗？</p>
+                    
+                    <div class="suggestion-cards">
+                        <div class="card">
+                            <p>见见刻晴</p>
+                            <span class="material-symbols-rounded card-icon">&#xe3c9;</span>
+                        </div>
+                        <div class="card">
+                            <p>写写代码</p>
+                            <span class="material-symbols-rounded card-icon">&#xea65;</span>
+                        </div>
+                        <div class="card">
+                            <p>戳戳朝奉</p>
+                            <span class="material-symbols-rounded card-icon">&#xe8b1;</span>
+                        </div>
+                        <div class="card">
+                            <p>拍拍丁丁</p>
+                            <span class="material-symbols-rounded card-icon">&#xe87d;</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 模拟聊天记录 (初始隐藏或根据需要添加) -->
+                <div class="message-list" id="messageList" style="display: none;">
+                    <!-- 消息将通过 JS 或手动在此添加 -->
+                </div>
+            </div>
+
+            <footer class="input-area">
+                <div class="input-container">
+                    <div class="input-wrapper">
+                        <textarea id="userInput" placeholder="在这里输入内容..." rows="1"></textarea>
+                        <div class="input-actions">
+                            <button class="icon-btn"><span class="material-symbols-rounded">image</span></button>
+                            <button class="icon-btn"><span class="material-symbols-rounded">mic</span></button>
+                            <button class="send-btn" id="sendBtn">
+                                <span class="material-symbols-rounded">send</span>
+                            </button>
+                        </div>
+                    </div>
+                    <p class="disclaimer">Gemini 可能会显示不准确的信息，包括有关人员的信息，因此请核实其回复。</p>
+                </div>
+            </footer>
+        </main>
+    </div>
+    <!-- 烟花层 -->
+    <canvas id="fireworksCanvas"></canvas>
+    <script src="script.js"></script>
+</body>
+</html>
